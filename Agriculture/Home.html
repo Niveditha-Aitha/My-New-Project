@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agriculture Water Monitoring System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('/Images/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 150vh;
+      margin: 0;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .login-box, .dashboard, .section, .signup-box {
+      background: linear-gradient(135deg, rgba(240, 240, 240, 0.8), rgba(255, 255, 255, 0.8));
+      padding: 20px;
+      margin: 100px auto;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    .dashboard {
+      display: none;
+      width: 150%;
+      max-width: 1100px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    .signup-box {
+      display: none;
+    }
+
+    /* Logout Icon */
+    #logoutBtn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+      z-index: 9999;
+      transition: color 0.2s;
+    }
+
+    #logoutBtn:hover {
+      color: red;
+    }
+
+    /* Login & Signup Buttons */
+    button {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      border-radius: 25px;
+      font-size: 16px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background: #218838;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .error-message {
+      color: red;
+      font-size: 0.8em;
+      margin-top: 5px;
+    }
+
+    .signup-link {
+      margin-top: 10px;
+      display: block;
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .password-container input {
+      padding-right: 30px;
+      width: 90%;
+    }
+
+    .password-container i {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    /* ============================== */
+    /*        OPTION CARD STYLES      */
+    /* ============================== */
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      width: 220px;
+      height: 280px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      color: black;
+    }
+
+    .option-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .option-card img {
+      width: 100%;
+      height: 60%;
+      object-fit: cover;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    .option-card h3 {
+      margin: 10px 0 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .option-card button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .option-card button:hover {
+      background: black;
+    }
+
+    @media (max-width: 768px) {
+      .options {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .option-card {
+        width: 80%;
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- LOGIN BOX -->
+    <div id="login" class="login-box">
+      <h2>LogIn</h2>
+      <input type="text" id="loginEmail" placeholder="Email/Username"><br><br>
+      <div id="loginEmailError" style="color: red;"></div>
+      <div class="password-container">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <i id="loginEyeIcon" class="fa fa-eye-slash"></i>
+      </div>
+      <div id="loginPasswordError" style="color: red;"></div>
+      <button id="loginButton">LogIn</button><br>
+      <span class="signup-link">Don't have an account? <a href="#" id="signupLink">SignUp</a></span>
+    </div>
+
+    <!-- SIGNUP BOX -->
+    <div id="signup" class="signup-box">
+      <h2>Signup</h2>
+      <input type="text" id="signupName" placeholder="Name" required><br><div id="nameError" class="error-message"></div><br>
+      <input type="email" id="signupEmail" placeholder="Email" required><br><div id="emailError" class="error-message"></div><br>
+      <div class="password-container">
+        <input type="password" id="signupPassword" placeholder="Password" required>
+        <i id="signupEyeIcon" class="fa fa-eye-slash"></i>
+      </div>
+      <div id="passwordError" class="error-message"></div><br>
+      <div class="password-container">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <i id="confirmEyeIcon" class="fa fa-eye-slash"></i>
+      </div>
+      <div id="confirmPasswordError" class="error-message"></div><br>
+      <button id="signupButton">SignUp</button><br><br>
+      <button id="backToLogin">Back to LogIn</button>
+    </div>
+
+    <!-- DASHBOARD WITH OPTION CARDS -->
+    <div id="dashboard" class="dashboard">
+      <h2>Welcome, User</h2>
+      <p class="quote">"The ultimate goal of farming is not the growing of crops, but the cultivation of human beings."</p>
+      <i id="logoutBtn" class="fas fa-sign-out-alt" title="Logout"></i>
+
+      <div class="options">
+        <div class="option-card" id="motorizedPumpBtn">
+          <img src="/Images/Motorized Pump Control.webp" alt="Motorized Pump Control">
+          <h3>Motorized Pump Control</h3>
+          <button>Open</button>
+        </div>
+
+        <div class="option-card" id="soilMoistureBtn">
+          <img src="/Images/soil-moisture-sensor-1.jpg" alt="Soil Moisture Sensor">
+          <h3>Soil Moisture Sensor</h3>
+          <button>Open</button>
+        </div>
+
+        <div class="option-card" id="waterConsumptionBtn">
+          <img src="/Images/water consumption.jpg" alt="Water Consumption">
+          <h3>Water Consumption Report</h3>
+          <button>Open</button>
+        </div>
+
+        <div class="option-card" id="weatherForecastBtn">
+          <img src="/Images/Weather Forcasting.jpg" alt="Weather Forecast">
+          <h3>Weather Forecast</h3>
+          <button>Open</button>
+        </div>
+
+        <div class="option-card" id="schedulingBtn">
+          <img src="/Images/irrigration Schedule.jpg" alt="Irrigation Scheduling">
+          <h3>Irrigation Scheduling</h3>
+          <button>Open</button>
+        </div>
+
+        <div class="option-card" id="backupBtn">
+          <img src="/Images/Backup.jpg" alt="System Backup">
+          <h3>System Backup</h3>
+          <button>Open</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTIONS -->
+    <div id="motorizedPump" class="section" style="display:none;">
+      <button class="home-button" id="homeMotorizedPump">🏠</button>
+      <h2>Motorized Pump Control</h2>
+      <button>Pump Control</button>
+      <button>Water Flow Control</button>
+      <button>Start/Stop Timer</button><br>
+    </div>
+
+    <div id="soilMoisture" class="section" style="display:none;">
+      <button class="home-button" id="homeSoilMoisture">🏠</button>
+      <h2>Soil Moisture Sensor</h2>
+      <button>Moisture Level Indicator</button>
+      <button>Graphical Moisture Trend</button>
+      <button>Adjust Irrigation</button><br>
+    </div>
+
+    <div id="waterConsumption" class="section" style="display:none;">
+      <button class="home-button" id="homeWaterConsumption">🏠</button>
+      <h2>Water Consumption Report</h2>
+      <button>Download Report</button><br>
+    </div>
+
+    <div id="weatherForecast" class="section" style="display:none;">
+      <button class="home-button" id="homeWeatherForecast">🏠</button>
+      <h2>Weather Forecast</h2>
+      <button>Enable Auto-Adjust</button>
+      <button>Manual Override</button><br>
+    </div>
+
+    <div id="scheduling" class="section" style="display:none;">
+      <button class="home-button" id="homeScheduling">🏠</button>
+      <h2>Irrigation Scheduling</h2>
+      <button>Create New Schedule</button><br>
+    </div>
+
+    <div id="backup" class="section" style="display:none;">
+      <button class="home-button" id="homeBackup">🏠</button>
+      <h2>System Backup</h2>
+      <button>Auto Backup</button>
+      <button>Manual Backup</button><br>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
